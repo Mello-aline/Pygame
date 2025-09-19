@@ -1,40 +1,31 @@
 import pygame
 import os
 
-#Inicializando o Pygame
 pygame.init()
 
-#Definindo tamanho da janela
 WIDTH, HEIGHT = 800, 600
 screen = pygame.display.set_mode((WIDTH, HEIGHT))
-pygame.display.set_caption("Janela com imagem")
+pygame.display.set_caption("Janela com Imagem")
 
-#Definindo a cor de fundo 
-BG_COLOR = (30,30,40) #Cor de fundo (cor escuro)
+BG_COLOR = (142, 171, 245)
 
-#Carregar imagem 
-image_file = "caveira.jpg" #coloque o nome da sua imagem
+image_file = "batmam.mocinho.jpg"
 if os.path.exists(image_file):
-        img = pygame.image.load(image_file).convert_alpha() #Carregar Imagem 
-        img_rect = img.get_rect(center=(WIDTH // 2, HEIGHT // 2)) #Centralizar a imagem 
+    img = pygame.image.load(image_file).convert_alpha()
+    img_rect = img.get_rect(center=(WIDTH // 2, HEIGHT // 2))
 else:
-        print("imagem não encontrada")
+    print("Imagem não encontrada!")
 
-#Loop principal do jogo
 running = True
-white runnin:
-for event in pygame.event.get():
-       if event.type == pygame.QUIT:
-             runnig = False
+while running:
+    for event in pygame.event.get():
+        if event.type == pygame.QUIT:
+            running = False
 
-#Preencher o fundo 
-screen.fill(BG_COLOR)
+    screen.fill(BG_COLOR)
 
-#Desenhar a imagem na tela  
-screen.blit(img. img_rect.topleft)
+    screen.blit(img, img_rect.topleft)
 
-#Atualizar a tela 
-pygame.display.flip()
+    pygame.display.flip()
 
-#Finalizar o pygame
 pygame.quit()
