@@ -13,7 +13,7 @@ pygame.display.set_caption("Mover Imagem com Setas")
 BG_COLOR = (193, 0, 40)  # cor de fundo (um tom escuro)
 
 # Carregar a imagem do personagem principal (jogador)
-image_file = "batmam.mocinho.jpg"
+image_file = "batman.png"
 if os.path.exists(image_file):
     img = pygame.image.load(image_file).convert_alpha()
     img_rect = img.get_rect(midbottom=(WIDTH // 2, HEIGHT))  # inicia no chão
@@ -23,7 +23,7 @@ else:
     img_rect = pygame.Rect(WIDTH // 2, HEIGHT - 50, 50, 50)  # fallback no chão
 
 # Carregar a imagem do personagem alvo (para ser chutado)
-target_file = "coringa.vilao.webp"
+target_file = "coringa.png"
 if os.path.exists(target_file):
     target_img = pygame.image.load(target_file).convert_alpha()
     target_rect = target_img.get_rect(midbottom=(WIDTH // 2 + 200, HEIGHT))  # também no chão

@@ -13,7 +13,7 @@ pygame.display.set_caption("aline mello.")
 BG_COLOR = (30, 30, 40) #cor de fundo (tom da imagem "RGB")
 
 #carregando imagem
-image_file = "batmam.mocinho.jpg" #coloque o nome da imagem
+image_file = "batman.png" #coloque o nome da imagem
 if os.path.exists(image_file):
     img = pygame.image.load(image_file).convert_alpha() #carregar imagem
     img_rect = img.get_rect(center=(WIDTH // 2, HEIGHT // 2)) #centralizar imagem

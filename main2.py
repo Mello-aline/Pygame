@@ -9,7 +9,7 @@ pygame.display.set_caption("Janela com Imagem")
 
 BG_COLOR = (142, 171, 245)
 
-image_file = "batmam.mocinho.jpg"
+image_file = "batman.png"
 if os.path.exists(image_file):
     img = pygame.image.load(image_file).convert_alpha()
     img_rect = img.get_rect(center=(WIDTH // 2, HEIGHT // 2))

@@ -13,7 +13,7 @@ pygame.display.set_caption("Mover Imagem com Setas")
 BG_COLOR = (0, 0, 95)  # cor fallback
 
 # Carregar a imagem do personagem principal (jogador)
-image_file = "batmam.mocinho.jpg"
+image_file = "batman.png"
 if os.path.exists(image_file):
     img = pygame.image.load(image_file).convert_alpha()
     img_rect = img.get_rect(midbottom=(WIDTH // 2, HEIGHT))  # jogador sempre no chão
@@ -23,7 +23,7 @@ else:
     img_rect = pygame.Rect(WIDTH // 2, HEIGHT - 50, 50, 50)  # fallback no chão
 
 # Carregar a imagem do personagem alvo (para ser chutado)
-target_file = "coringa.vilao.webp"
+target_file = "coringa.png"
 if os.path.exists(target_file):
     target_img = pygame.image.load(target_file).convert_alpha()
     target_rect = target_img.get_rect(midbottom=(WIDTH // 2 + 200, HEIGHT))
@@ -41,6 +41,8 @@ else:
     background_orig = None
     background = None
     print("Imagem de fundo não encontrada!")
+
+    
 
 # Variável de posição do fundo
 background_x = 0
@@ -109,6 +111,19 @@ def kick():
         target_velocity_y = -20
         target_jumping = True
 
+def limit_movement():
+            global img_rect, WIDTH, HEIGHT
+            # Limita a posição da imagem para não sair da tela
+            if img_rect.left < 0:
+                img_rect.left = 0 
+            if img_rect.right > WIDTH:
+                img_rect.right = WIDTH
+            if img_rect.top < 0:
+                img_rect.top = 0
+            if img_rect.bottom > HEIGHT:
+                img_rect.bottom = HEIGHT
+       
+
 # Loop principal do jogo
 running = True
 while running:
@@ -129,21 +144,25 @@ while running:
             background = pygame.transform.scale(background_orig, (WIDTH, HEIGHT))
         last_width, last_height = current_width, current_height
 
+      # Teclas pressionadas
     keys = pygame.key.get_pressed()
 
-    # --- Movimento do fundo ---
-    if keys[pygame.K_RIGHT]:
-        background_x -= SPEED
-        target_rect.x -= SPEED  # alvo se move junto com o fundo
     if keys[pygame.K_LEFT]:
-        background_x += SPEED
-        target_rect.x += SPEED  # alvo se move junto com o fundo
+        img_rect.x -= SPEED
+    if keys[pygame.K_RIGHT]:
+        img_rect.x += SPEED
+    if keys[pygame.K_UP]:
+        img_rect.y -= SPEED
+    if keys[pygame.K_DOWN]:
+        img_rect.y += SPEED
 
-    # Pulo e chute
     if keys[pygame.K_SPACE]:
         jump()
     if keys[pygame.K_f]:
         kick()
+
+   # Limita o movimento para não sair da tela
+    limit_movement()     
 
     # Atualizar física
     update_jump()

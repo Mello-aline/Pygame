@@ -13,7 +13,7 @@ pygame.display.set_caption("Mover Imagem com Setas")
 BG_COLOR = (142, 171, 245)
 
 # Carregar a imagem
-imagem_file = "batmam.mocinho.jpg"
+imagem_file = "batman.png"
 if os.path.exists(imagem_file):
     img = pygame.image.load(imagem_file).convert_alpha()
     img_rect = img.get_rect(center=(WIDTH // 2, HEIGHT // 2))

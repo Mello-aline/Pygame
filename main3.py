@@ -13,7 +13,7 @@ pygame.display.set_caption("Mover imagem com a Seta")
 BG_COLOR = (30,30,40) #Cor de fundo (cor escuro)
 
 #Carregar imagem 
-image_file = "caveira.jpg" #coloque o nome da sua imagem
+image_file = "batman.png" #coloque o nome da sua imagem
 if os.path.exists(image_file):
         img = pygame.image.load(image_file).convert_alpha() #Carregar Imagem 
         img_rect = img.get_rect(center=(WIDTH // 2, HEIGHT // 2)) #Centralizar a imagem 
